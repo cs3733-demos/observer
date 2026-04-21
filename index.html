@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Observer Design Pattern - Typescript</title>
+</head>
+<body>
+<h1>Observer Design Pattern - Typescript</h1>
+<script src="dist/observerpattern.js"></script>
+<script>
+  const subject = new DecimalSubject();
+  const binObserver = new BinObserver();
+  const octObserver = new OctObserver();
+  const hexObserver = new HexObserver();
+  subject.attach(binObserver);
+  subject.attach(octObserver);
+  subject.attach(hexObserver);
+
+
+  document.writeln("<hr />");
+  subject.setState(14);
+
+  document.writeln("<hr />");
+  subject.setState(132);
+
+  document.writeln("<hr />");
+  subject.setState(425);
+
+  document.writeln("<hr />");
+  subject.detach(octObserver);
+
+  document.writeln("<hr />");
+  subject.setState(126);
+
+</script>
+
+</body>
+</html>
